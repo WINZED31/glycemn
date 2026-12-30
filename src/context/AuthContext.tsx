@@ -75,12 +75,28 @@ function generateLinkCode(uid: string): string {
   return `GS-${clean}-${rand}`;
 }
 
+interface LocalAccount { email: string; passHash: string; role: UserRole; diabetesType?: string; specialty?: string; }
+async function hashPassword(email: string, password: string): Promise<string> {
+  const data = new TextEncoder().encode(`${email.trim().toLowerCase()}:${password}`);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function readLocalAccounts(): LocalAccount[] {
+  try { return JSON.parse(localStorage.getItem('glucosafe-local-accounts') || '[]') as LocalAccount[]; } catch { return []; }
+}
+function localProfileFor(account: LocalAccount): UserProfile {
+  return { uid: `local-${account.email}`, displayName: account.email.split('@')[0], role: account.role, diabetesType: account.diabetesType, specialty: account.specialty, linkCode: generateLinkCode(account.email) };
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
+  const [localProfile, setLocalProfile] = useState<UserProfile | null>(() => {
+    try { const raw = localStorage.getItem('glucosafe-local-session'); return raw ? (JSON.parse(raw) as UserProfile) : null; } catch { return null; }
+  });
 
   const pendingRegistrationRef = useRef<{
     role: UserRole;
@@ -240,8 +256,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const value = useMemo<AuthContextValue>(
     () => ({
       authReady,
-      user,
-      profile,
+      user: localProfile ? ({ uid: localProfile.uid, email: localProfile.uid.replace('local-', ''), displayName: localProfile.displayName } as User) : user,
+      profile: localProfile ?? profile,
       authError,
       signingIn,
       clearAuthError: () => setAuthError(null),
@@ -280,63 +296,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       },
 
-      signInWithEmail: async (email, password, role, meta) => {
-        setAuthError(null);
-        setSigningIn(true);
-        pendingRegistrationRef.current = { role, diabetesType: meta?.diabetesType, specialty: meta?.specialty };
+      signInWithEmail: async (email, password) => {
+        setAuthError(null); setSigningIn(true);
         try {
-          const result = await signInWithEmailAndPassword(auth, email.trim(), password);
-          if (!result.user.emailVerified) {
-            await sendEmailVerification(result.user).catch(() => undefined);
-            setAuthError('بريدك غير مؤكد بعد. أرسلنا رابط تأكيد إلى بريدك؛ أكّده ثم سجّل الدخول مجدداً.');
-            await signOut(auth);
-            return;
-          }
-          const loaded = await loadOrCreateProfile(result.user, { role, diabetesType: meta?.diabetesType, specialty: meta?.specialty });
-          setProfile(loaded);
-        } catch (error) {
-          pendingRegistrationRef.current = null;
-          const code = (error as { code?: string })?.code || '';
-          if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-            setAuthError('البريد أو كلمة المرور غير صحيحة. إذا لم يكن لديك حساب، أنشئ حساباً جديداً.');
-          } else if (code === 'auth/too-many-requests') {
-            setAuthError('محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.');
-          } else if (code === 'auth/invalid-email') {
-            setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
-          } else if (code === 'auth/operation-not-allowed') {
-            setAuthError('الدخول بالبريد غير مفعّل في إعدادات Firebase بعد.');
-          } else {
-            setAuthError('تعذر تسجيل الدخول بالبريد حالياً. يرجى المحاولة مجدداً.');
-          }
+          const accounts = readLocalAccounts();
+          const account = accounts.find((a) => a.email === email.trim().toLowerCase());
+          if (!account) { setAuthError('هذا البريد غير مسجل. أنشئ حساباً جديداً أولاً.'); return; }
+          if (account.passHash !== (await hashPassword(email, password))) { setAuthError('كلمة المرور غير صحيحة.'); return; }
+          const prof = localProfileFor(account);
+          localStorage.setItem('glucosafe-local-session', JSON.stringify(prof));
+          setLocalProfile(prof);
         } finally { setSigningIn(false); }
       },
       registerWithEmail: async (email, password, role, meta) => {
-        setAuthError(null);
-        setSigningIn(true);
-        pendingRegistrationRef.current = { role, diabetesType: meta?.diabetesType, specialty: meta?.specialty };
+        setAuthError(null); setSigningIn(true);
         try {
-          const result = await createUserWithEmailAndPassword(auth, email.trim(), password);
-          await sendEmailVerification(result.user).catch(() => undefined);
-          setAuthError('أُنشئ حسابك. أرسلنا رابط تأكيد إلى بريدك؛ أكّده ثم سجّل الدخول لإكمال إعداد حسابك.');
-          await signOut(auth);
-        } catch (error) {
-          pendingRegistrationRef.current = null;
-          const code = (error as { code?: string })?.code || '';
-          if (code === 'auth/email-already-in-use') setAuthError('هذا البريد مسجل مسبقاً. سجّل الدخول بدل إنشاء حساب.');
-          else if (code === 'auth/weak-password') setAuthError('كلمة المرور ضعيفة. استعمل 6 أحرف على الأقل.');
-          else if (code === 'auth/invalid-email') setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
-          else if (code === 'auth/operation-not-allowed') setAuthError('الدخول بالبريد غير مفعّل في إعدادات Firebase بعد.');
-          else setAuthError('تعذر إنشاء الحساب حالياً. يرجى المحاولة مجدداً.');
+          const normalized = email.trim().toLowerCase();
+          const accounts = readLocalAccounts();
+          if (accounts.some((a) => a.email === normalized)) { setAuthError('هذا البريد مسجل مسبقاً. سجّل الدخول.'); return; }
+          const account: LocalAccount = { email: normalized, passHash: await hashPassword(email, password), role, diabetesType: meta?.diabetesType, specialty: meta?.specialty };
+          accounts.push(account);
+          localStorage.setItem('glucosafe-local-accounts', JSON.stringify(accounts));
+          const prof = localProfileFor(account);
+          localStorage.setItem('glucosafe-local-session', JSON.stringify(prof));
+          setLocalProfile(prof);
         } finally { setSigningIn(false); }
       },
-      resetPassword: async (email) => {
-        setAuthError(null);
-        try {
-          await sendPasswordResetEmail(auth, email.trim());
-          setAuthError('إذا كان هذا البريد مسجلاً، ستصلك رسالة إعادة تعيين كلمة المرور.');
-        } catch {
-          setAuthError('تعذر إرسال رسالة إعادة التعيين. تحقق من البريد وحاول مجدداً.');
-        }
+      resetPassword: async () => {
+        setAuthError('الحسابات المحلية لا تستعيد كلمة المرور بالبريد بعد. أنشئ حساباً جديداً ببريد آخر أو ادخل بحساب Google.');
       },
       createMissingProfile: async (role, meta) => {
         if (!user) return;
@@ -361,12 +348,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       },
       signOutUser: async () => {
         setAuthError(null);
+        localStorage.removeItem('glucosafe-local-session');
+        setLocalProfile(null);
         await signOut(auth);
         setProfile(null);
         setUser(null);
       },
     }),
-    [authReady, user, profile, authError, signingIn],
+    [authReady, user, profile, authError, signingIn, localProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
