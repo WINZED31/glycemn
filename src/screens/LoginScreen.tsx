@@ -30,6 +30,9 @@ export const LoginScreen: React.FC = () => {
     authError,
     signingIn,
     signInWithGoogle,
+    signInWithEmail,
+    registerWithEmail,
+    resetPassword,
     createMissingProfile,
     signOutUser,
     clearAuthError,
@@ -38,6 +41,10 @@ export const LoginScreen: React.FC = () => {
   const [role, setRole] = useState<UserRole>('patient');
   const [diabetesType, setDiabetesType] = useState(DIABETES_TYPES[0]);
   const [specialty, setSpecialty] = useState(SPECIALTIES[0]);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [emailMode, setEmailMode] = useState<'login' | 'register'>('login');
 
   const isCompletingProfile = Boolean(user);
 
@@ -85,7 +92,7 @@ export const LoginScreen: React.FC = () => {
               <p className="text-sm text-on-surface-variant leading-relaxed">
                 {isCompletingProfile
                   ? `أهلاً ${user?.displayName || ''}، اختر نوع الحساب للمتابعة.`
-                  : 'اختر نوع حسابك ثم سجّل الدخول بحساب Google للوصول إلى لوحتك المخصصة.'}
+                  : 'اختر نوع حسابك ثم سجّل الدخول بالبريد أو بحساب Google للوصول إلى لوحتك المخصصة.'}
               </p>
             </div>
 
@@ -191,6 +198,45 @@ export const LoginScreen: React.FC = () => {
               </div>
             )}
 
+
+            {!isCompletingProfile && (
+              <form
+                className="flex flex-col gap-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  clearAuthError();
+                  const meta = {
+                    diabetesType: role === 'patient' ? diabetesType : undefined,
+                    specialty: role === 'doctor' ? specialty : undefined,
+                  };
+                  if (emailMode === 'register') void registerWithEmail(email, password, role, meta);
+                  else void signInWithEmail(email, password, role, meta);
+                }}
+              >
+                <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface-container-low rounded-xl border border-outline-variant/60">
+                  <button type="button" onClick={() => setEmailMode('login')} className={`min-h-[40px] rounded-lg text-sm font-semibold ${emailMode === 'login' ? 'bg-primary text-on-primary' : 'text-on-surface-variant'}`}>دخول بالبريد</button>
+                  <button type="button" onClick={() => setEmailMode('register')} className={`min-h-[40px] rounded-lg text-sm font-semibold ${emailMode === 'register' ? 'bg-primary text-on-primary' : 'text-on-surface-variant'}`}>إنشاء حساب</button>
+                </div>
+                <label className="flex flex-col gap-1.5 text-xs font-semibold">
+                  البريد الإلكتروني
+                  <input type="email" required dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className="min-h-[48px] rounded-xl border border-outline-variant bg-surface px-3 text-sm font-normal" />
+                </label>
+                <label className="flex flex-col gap-1.5 text-xs font-semibold">
+                  كلمة المرور
+                  <span className="relative">
+                    <input type={showPassword ? 'text' : 'password'} required minLength={6} dir="ltr" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="w-full min-h-[48px] rounded-xl border border-outline-variant bg-surface px-3 text-sm font-normal" />
+                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 left-2 text-xs font-semibold text-primary">{showPassword ? 'إخفاء' : 'إظهار'}</button>
+                  </span>
+                </label>
+                <button type="submit" disabled={signingIn} className="w-full min-h-[48px] rounded-xl bg-primary text-on-primary text-sm font-semibold disabled:opacity-60">
+                  {signingIn ? 'جاري المعالجة...' : emailMode === 'register' ? `إنشاء حساب ${role === 'doctor' ? 'طبيب' : 'مريض'} بالبريد` : `تسجيل الدخول كـ${role === 'doctor' ? 'طبيب' : 'مريض'}`}
+                </button>
+                {emailMode === 'login' && (
+                  <button type="button" disabled={!email} onClick={() => void resetPassword(email)} className="text-xs font-semibold text-on-surface-variant hover:text-primary disabled:opacity-50">نسيت كلمة المرور؟</button>
+                )}
+                <p className="text-center text-xs text-on-surface-variant">أو</p>
+              </form>
+            )}
             {/* Google Sign-In Button */}
             <button
               type="button"
