@@ -1,0 +1,6 @@
+{
+  "name": "GlucoSafe",
+  "description": "منصة عربية متكاملة لمتابعة السكري وإدارة القراءات والأنسولين والنظام الغذائي والأجهزة الذكية والمساعد الصحي الذكي ولوحة تحكم الطبيب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

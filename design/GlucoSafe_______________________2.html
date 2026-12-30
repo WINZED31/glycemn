@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoSafe — المساعد الصحي الذكي</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33a74453f1b9ffbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#003351',
+        'primary-vivid': '#007BB9',
+        'on-primary-vivid': '#FFFFFF',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#11334B',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'on-surface': '#181C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '36px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen flex flex-col bg-surface">
+
+    <!-- Sticky Clinical Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">GlucoSafe</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">أهلاً، أحمد كريم</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="toggleModal(&#39;sos-modal&#39;, true)" aria-label="اتصال طوارئ سريع" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">emergency</span>
+          <span data-design-text-token="label-sm">طوارئ</span>
+        </button>
+
+        <div class="relative">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات والتنبيهات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -start-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-error text-on-error font-mono tabular-nums">
+            <span class="text-label-sm" data-design-text-token="label-sm">2</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Title, Language Switcher & Medical Disclaimer -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">المساعد الصحي الذكي</h1>
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="لغة المحادثة">
+            <button type="button" onclick="setLang(&#39;ar&#39;, this)" aria-pressed="true" class="lang-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">العربية</button>
+            <button type="button" onclick="setLang(&#39;en&#39;, this)" aria-pressed="false" class="lang-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm">EN</button>
+            <button type="button" onclick="setLang(&#39;fr&#39;, this)" aria-pressed="false" class="lang-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm">FR</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">مخصص لملفك: السكري النوع الثاني</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">توجيه استرشادي — لا يغني عن الطبيب</span>
+        </div>
+      </div>
+
+      <!-- AI Pattern Detection, Forecast & Attention Alert -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">تحليل الأنماط والتوقعات</h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">نمط متكرر</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs bg-surface-container-low rounded-md p-gutter-md">
+          <p class="font-body text-body-md text-on-surface text-balance" data-design-text-token="body-md">
+            <strong>ملاحظة الذكاء الاصطناعي:</strong> تكرر ارتفاع السكر بعد الغداء (180–205 mg/dL) خلال آخر 4 أيام عند تناول الأرز الأبيض.
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            <strong>توقع استرشادي (غير تشخيصي):</strong> احتمال ارتفاع تدريجي خلال ساعتين بعد الوجبة القادمة ما لم يتم تقليل الكربوهيدرات.
+          </p>
+        </div>
+
+        <!-- Attention Alert (Non-Diagnostic Medical Guidance) -->
+        <div class="bg-error-container text-on-error-container rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">health_and_safety</span>
+          <div>
+            <p class="font-label text-label-md" data-design-text-token="label-md">مؤشر يستدعي الانتباه</p>
+            <p class="font-body text-body-sm" data-design-text-token="body-sm">رُصد هبوط ليلي متكرر (62 mg/dL). يُنصح بمشاركة هذا التقرير مع د. سارة المنصور لمراجعة الجرعة الليلية.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Smart Conversation Box -->
+      <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-md" aria-label="المحادثة الذكية">
+        <div id="chat-messages" class="flex flex-col gap-gutter-sm">
+          <!-- User Bubble -->
+          <div class="self-start max-w-[85%] rounded-lg bg-primary text-on-primary px-gutter-md py-gutter-sm">
+            <p class="font-body text-body-md" data-design-text-token="body-md">لماذا يرتفع السكر عندي بعد الغداء رغم الالتزام بالدواء؟</p>
+          </div>
+
+          <!-- AI Bubble -->
+          <div class="self-end max-w-[90%] rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smart_toy</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">مساعد GlucoSafe</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              بناءً على سجل وجباتك، يحتوي غداء اليوم (أرز أبيض 150غ) على كربوهيدرات سريعة الامتصاص رفعت السكر بمقدار +76 mg/dL. جرّب استبداله بالبرغل مع المشي 15 دقيقة بعد الأكل، ولا تنسَ فحص السكر بعد ساعتين.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Specialized Prompts -->
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" onclick="askPreset(&#39;اشرح لي نتيجة HbA1c 6.1%&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-secondary-container">شرح التحاليل</button>
+          <button type="button" onclick="askPreset(&#39;لخّص حالتي هذا الأسبوع للطبيب&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-secondary-container">تقرير ذكي للطبيب</button>
+          <button type="button" onclick="askPreset(&#39;اقترح عشاءً مناسباً للسكري&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-secondary-container">اقتراح وجبة</button>
+          <button type="button" onclick="askPreset(&#39;ما هي مواعيد أدويتي اليوم؟&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-secondary-container">المساعد الدوائي</button>
+        </div>
+
+        <!-- Input Bar with Meal Photo & Send -->
+        <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <a href="../diet-nutrition/DietNutrition.html" aria-label="تحليل وجبة بالصورة" class="w-10 h-10 rounded-md bg-surface-container-low text-primary flex items-center justify-center shrink-0 hover:bg-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+          </a>
+          <input id="chat-input" type="text" placeholder="اسأل المساعد الصحي (عربي / EN / FR)..." class="flex-1 min-w-0 rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+          <button type="button" onclick="sendChat()" aria-label="إرسال" class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0 hover:bg-primary-vivid">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Specialized AI Capabilities Grid -->
+      <section class="flex flex-col gap-gutter-sm" aria-labelledby="ai-tools-heading">
+        <h2 id="ai-tools-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">أدوات المساعدة الذكية</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <button type="button" onclick="askPreset(&#39;اشرح لي نتيجة HbA1c 6.1%&#39;)" class="h-full p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center gap-gutter-sm text-start hover:border-primary">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">biotech</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">شرح التحاليل الطبية</span>
+          </button>
+          <button type="button" onclick="askPreset(&#39;لخّص حالتي هذا الأسبوع للطبيب&#39;)" class="h-full p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center gap-gutter-sm text-start hover:border-primary">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">summarize</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">ملخص ذكي للطبيب</span>
+          </button>
+          <button type="button" onclick="askPreset(&#39;ما هي مواعيد أدويتي اليوم؟&#39;)" class="h-full p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center gap-gutter-sm text-start hover:border-primary">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">alarm</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">التذكير الذكي</span>
+          </button>
+          <a href="../diet-nutrition/DietNutrition.html" class="h-full p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center gap-gutter-sm text-start hover:border-primary">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">restaurant</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تحليل صورة الوجبة</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5-item shell) -->
+    <nav aria-label="التنقل الرئيسي للمريض" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around">
+      <a href="../patient-home/PatientHome.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="../glucose-tracking/GlucoseTracking.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">قياس السكر</span>
+      </a>
+      <a href="../glucose-tracking/GlucoseTracking.html" aria-label="تسجيل قراءة سريعة" class="flex flex-col items-center justify-center w-12 h-12 -mt-4 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-vivid transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../insulin-medications/InsulinMedications.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medication</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">الأدوية</span>
+      </a>
+      <button type="button" onclick="toggleModal(&#39;more-modal&#39;, true)" aria-current="page" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">المزيد</span>
+      </button>
+    </nav>
+
+    <!-- More Drawer & SOS Modal (Shell Parity) -->
+    <div id="more-modal" hidden class="fixed inset-0 z-40 bg-on-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">أقسام GlucoSafe</h2>
+          <button type="button" onclick="toggleModal(&#39;more-modal&#39;, false)" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../diet-nutrition/DietNutrition.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">restaurant</span><span>النظام الغذائي</span></a>
+          <a href="../bluetooth-devices/BluetoothDevices.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">bluetooth</span><span>الأجهزة والربط</span></a>
+          <a href="#ai" class="p-gutter-md rounded-md bg-primary-container font-label text-label-md text-on-primary-container flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">smart_toy</span><span>المساعد الذكي AI</span></a>
+          <a href="../doctor-dashboard/DoctorDashboard.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">medical_services</span><span>لوحة الطبيب</span></a>
+          <a href="../patient-home/PatientHome.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">home</span><span>الرئيسية</span></a>
+          <a href="../glucose-tracking/GlucoseTracking.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">monitoring</span><span>قياس السكر</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div id="sos-modal" hidden class="fixed inset-0 z-40 bg-on-surface/40 flex items-center justify-center p-page-margin">
+      <div class="w-full max-w-sm bg-surface-container-lowest rounded-lg p-gutter-lg flex flex-col gap-gutter-md border border-error">
+        <div class="flex items-center gap-gutter-sm text-error">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">emergency</span>
+          <h2 class="font-headline text-title-lg">اتصال طوارئ سريع</h2>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">سيتم الاتصال برقم الطوارئ المحدد (122) وإرسال آخر قراءة سكر وموقعك لجهة الاتصال الموثوقة.</p>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleModal(&#39;sos-modal&#39;, false)" class="flex-1 py-gutter-sm rounded-md bg-error text-on-error font-label text-label-lg">اتصال الآن</button>
+          <button type="button" onclick="toggleModal(&#39;sos-modal&#39;, false)" class="flex-1 py-gutter-sm rounded-md bg-surface-container-low text-on-surface font-label text-label-lg">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        el.className = 'lang-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'lang-btn px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm';
+      const placeholders = {
+        ar: 'اسأل المساعد الصحي (عربي / EN / FR)...',
+        en: 'Ask GlucoSafe AI Assistant in English...',
+        fr: 'Posez votre question à GlucoSafe AI en français...'
+      };
+      document.getElementById('chat-input').placeholder = placeholders[lang];
+    }
+
+    function askPreset(text) {
+      document.getElementById('chat-input').value = text;
+      sendChat();
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById('chat-messages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'self-start max-w-[85%] rounded-lg bg-primary text-on-primary px-gutter-md py-gutter-sm';
+      userMsg.innerHTML = `<p class="font-body text-body-md">${text}</p>`;
+      box.appendChild(userMsg);
+
+      const replyMsg = document.createElement('div');
+      replyMsg.className = 'self-end max-w-[90%] rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm';
+      replyMsg.innerHTML = `<p class="font-body text-body-md text-on-surface">تم تحليل سؤالك وفق بياناتك المسجلة (السكري النوع الثاني). متوسط قراءاتك 124 mg/dL (82% ضمن النطاق)، ويمكنك مشاركة التقرير مع د. سارة المنصور للمتابعة الدقيقة.</p>`;
+      box.appendChild(replyMsg);
+      input.value = '';
+    }
+
+    function toggleModal(id, show) {
+      const el = document.getElementById(id);
+      if (show) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
+    }
+  </script>
+
+
+</body></html>

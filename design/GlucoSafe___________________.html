@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoSafe — لوحة تحكم الطبيب</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33a74453f1b9ffbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#003351',
+        'primary-vivid': '#007BB9',
+        'on-primary-vivid': '#FFFFFF',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#11334B',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'on-surface': '#181C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '36px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen flex flex-col bg-surface">
+
+    <!-- Sticky Doctor Clinic Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">medical_services</span>
+        </div>
+        <div>
+          <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">GlucoSafe عيادة</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">د. سارة المنصور • الغدد الصماء</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="toggleModal(&#39;link-modal&#39;, true)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-secondary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-sm">ربط مريض</span>
+        </button>
+
+        <div class="relative">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="تنبيهات المرضى" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -start-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-error text-on-error font-mono tabular-nums">
+            <span class="text-label-sm" data-design-text-token="label-sm">4</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Title & Triage Summary Strip -->
+      <section class="flex flex-col gap-gutter-md" aria-labelledby="clinic-title">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 id="clinic-title" class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">لوحة متابعة المرضى</h1>
+          <span class="font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">28 مريضاً</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <div class="h-full rounded-lg bg-error-container text-on-error-container p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">حرج / منخفض</span>
+            <span class="font-mono text-headline-lg-mobile tabular-nums" data-design-text-token="headline-lg-mobile">2</span>
+          </div>
+          <div class="h-full rounded-lg bg-warning-container text-on-warning-container p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">مرتفع</span>
+            <span class="font-mono text-headline-lg-mobile tabular-nums" data-design-text-token="headline-lg-mobile">5</span>
+          </div>
+          <div class="h-full rounded-lg bg-success-container text-on-success-container p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">مستقر</span>
+            <span class="font-mono text-headline-lg-mobile tabular-nums" data-design-text-token="headline-lg-mobile">21</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Severity Filter Chips -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="تصفية المرضى">
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute top-1/2 -translate-y-1/2 start-3" aria-hidden="true">search</span>
+          <input id="patient-search" type="search" oninput="filterPatients()" placeholder="ابحث باسم المريض أو نوع السكري..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest ps-10 pe-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex items-center gap-gutter-xs flex-wrap" role="group" aria-label="تصنيف الحالة">
+          <button type="button" onclick="setSeverity(&#39;all&#39;, this)" aria-pressed="true" class="sev-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">الكل (4)</button>
+          <button type="button" onclick="setSeverity(&#39;critical&#39;, this)" aria-pressed="false" class="sev-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">حرج</button>
+          <button type="button" onclick="setSeverity(&#39;high&#39;, this)" aria-pressed="false" class="sev-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">مرتفع</button>
+          <button type="button" onclick="setSeverity(&#39;stable&#39;, this)" aria-pressed="false" class="sev-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">مستقر</button>
+        </div>
+      </section>
+
+      <!-- Patient Cards List -->
+      <section id="patient-list" class="flex flex-col gap-gutter-md" aria-label="قائمة المرضى المسجلين">
+
+        <!-- Patient 1: Critical Low -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-severity="critical" data-name="فاطمة حسن العلي النوع الأول" class="patient-card bg-surface-container-lowest rounded-lg border border-error p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">فاطمة حسن العلي</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">النوع الأول • منذ 12 دقيقة</p>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">انخفاض حرج</span>
+            </span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low rounded-md p-gutter-md">
+            <div class="flex items-baseline gap-gutter-xs" dir="ltr">
+              <span class="font-mono text-mono-md text-error tabular-nums" data-design-text-token="mono-md">58</span>
+              <span class="font-mono text-body-sm text-on-surface-variant">mg/dL</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">أعراض مسجلة: تعرق ودوخة</p>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant flex-wrap">
+            <button type="button" onclick="openMsg(&#39;فاطمة حسن العلي&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-error text-on-error font-label text-label-md hover:opacity-90">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-md">إرسال توجيه عاجل</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+              <span data-design-text-token="label-md">عرض الملف الطبي</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Patient 2: Elevated -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-severity="high" data-name="أحمد كريم المنصور النوع الثاني" class="patient-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">أحمد كريم المنصور</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">النوع الثاني • منذ ساعة</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">مرتفع</span>
+            </span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low rounded-md p-gutter-md">
+            <div class="flex items-baseline gap-gutter-xs" dir="ltr">
+              <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">194</span>
+              <span class="font-mono text-body-sm text-on-surface-variant">mg/dL</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">بعد الغداء • HbA1c: 6.1%</p>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant flex-wrap">
+            <button type="button" onclick="openMsg(&#39;أحمد كريم المنصور&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-secondary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">إرسال ملاحظة</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+              <span data-design-text-token="label-md">عرض القراءات</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Patient 3: Stable -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-severity="stable" data-name="سلمى جاسم الربيعي سكري الحمل" class="patient-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">سلمى جاسم الربيعي</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">سكري الحمل • منذ 3 ساعات</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">ضمن النطاق</span>
+            </span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low rounded-md p-gutter-md">
+            <div class="flex items-baseline gap-gutter-xs" dir="ltr">
+              <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">104</span>
+              <span class="font-mono text-body-sm text-on-surface-variant">mg/dL</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">صائم • 91% ضمن النطاق</p>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant flex-wrap">
+            <button type="button" onclick="openMsg(&#39;سلمى جاسم الربيعي&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-secondary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">إرسال ملاحظة</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+              <span data-design-text-token="label-md">عرض الملف الطبي</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Patient 4: Elevated -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-severity="high" data-name="محمود طارق العبيدي النوع الثاني" class="patient-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">محمود طارق العبيدي</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">النوع الثاني • منذ 5 ساعات</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">مرتفع</span>
+            </span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low rounded-md p-gutter-md">
+            <div class="flex items-baseline gap-gutter-xs" dir="ltr">
+              <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">218</span>
+              <span class="font-mono text-body-sm text-on-surface-variant">mg/dL</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">قبل العشاء • HbA1c: 7.4%</p>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant flex-wrap">
+            <button type="button" onclick="openMsg(&#39;محمود طارق العبيدي&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-secondary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">إرسال ملاحظة</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+              <span data-design-text-token="label-md">التحاليل والتقارير</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Clinic Actions Bar (Batch Export & Permissions) -->
+      <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <button type="button" class="h-full p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center gap-gutter-xs font-label text-label-md text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">تصدير تقارير المرضى</span>
+        </button>
+        <button type="button" class="h-full p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center gap-gutter-xs font-label text-label-md text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-md">إدارة الصلاحيات</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5-item shell matching Patient UI) -->
+    <nav aria-label="التنقل الرئيسي للطبيب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around">
+      <a href="#dashboard" aria-current="page" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">لوحة التحكم</span>
+      </a>
+      <a href="#patients" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">المرضى</span>
+      </a>
+      <button type="button" onclick="toggleModal(&#39;link-modal&#39;, true)" aria-label="ربط مريض جديد برمز" class="flex flex-col items-center justify-center w-12 h-12 -mt-4 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-vivid transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_scanner</span>
+      </button>
+      <a href="#messages" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">الرسائل</span>
+      </a>
+      <button type="button" onclick="toggleModal(&#39;doc-more-modal&#39;, true)" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">المزيد</span>
+      </button>
+    </nav>
+
+    <!-- Link Patient Code Modal -->
+    <div id="link-modal" hidden class="fixed inset-0 z-40 bg-on-surface/40 flex items-center justify-center p-page-margin">
+      <div class="w-full max-w-sm bg-surface-container-lowest rounded-lg p-gutter-lg flex flex-col gap-gutter-md border border-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">ربط حساب مريض جديد</h2>
+          <button type="button" onclick="toggleModal(&#39;link-modal&#39;, false)" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">أدخل رمز الربط الخاص بالمريض أو امسح رمز QR لربطه بعيادتك.</p>
+        <input type="text" placeholder="مثال: GS-4920-IQ" class="w-full rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-center text-on-surface" dir="ltr">
+        <button type="button" onclick="toggleModal(&#39;link-modal&#39;, false)" class="w-full py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-vivid">تأكيد الربط</button>
+      </div>
+    </div>
+
+    <!-- Send Message Modal -->
+    <div id="msg-modal" hidden class="fixed inset-0 z-40 bg-on-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 id="msg-target" class="font-headline text-title-lg text-on-surface">إرسال توجيه طبي</h2>
+          <button type="button" onclick="toggleModal(&#39;msg-modal&#39;, false)" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <textarea rows="3" placeholder="اكتب التوجيه الطبي أو تعديل الجرعة هنا..." class="w-full rounded-md border border-outline-variant bg-surface-container-low p-gutter-md font-body text-body-md text-on-surface"></textarea>
+        <button type="button" onclick="toggleModal(&#39;msg-modal&#39;, false)" class="w-full py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-vivid">إرسال للمريض</button>
+      </div>
+    </div>
+
+    <!-- More Doctor Sections Drawer -->
+    <div id="doc-more-modal" hidden class="fixed inset-0 z-40 bg-on-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">أقسام واجهة الطبيب</h2>
+          <button type="button" onclick="toggleModal(&#39;doc-more-modal&#39;, false)" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../patient-home/PatientHome.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">person</span><span>بوابة المريض</span></a>
+          <a href="../glucose-tracking/GlucoseTracking.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">monitoring</span><span>متابعة القراءات</span></a>
+          <a href="../ai-assistant/AiAssistant.html" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">smart_toy</span><span>مساعد الطبيب AI</span></a>
+          <a href="#labs" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">biotech</span><span>التحاليل الطبية</span></a>
+          <a href="#reports" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">print</span><span>التقارير والطباعة</span></a>
+          <a href="#permissions" class="p-gutter-md rounded-md bg-surface-container-low font-label text-label-md text-on-surface flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">admin_panel_settings</span><span>إدارة الصلاحيات</span></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentSeverity = 'all';
+
+    function setSeverity(sev, btn) {
+      currentSeverity = sev;
+      document.querySelectorAll('.sev-chip').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        el.className = 'sev-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'sev-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change';
+      filterPatients();
+    }
+
+    function filterPatients() {
+      const q = document.getElementById('patient-search').value.trim();
+      document.querySelectorAll('.patient-card').forEach(card => {
+        const matchSev = currentSeverity === 'all' || card.dataset.severity === currentSeverity;
+        const matchQuery = !q || card.dataset.name.includes(q);
+        if (matchSev && matchQuery) card.removeAttribute('hidden');
+        else card.setAttribute('hidden', '');
+      });
+    }
+
+    function toggleModal(id, show) {
+      const el = document.getElementById(id);
+      if (show) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
+    }
+
+    function openMsg(name) {
+      document.getElementById('msg-target').textContent = 'توجيه إلى: ' + name;
+      toggleModal('msg-modal', true);
+    }
+  </script>
+
+
+</body></html>

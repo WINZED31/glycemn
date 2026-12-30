@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-sensitive account metadata for patients and doctors in GlucoSafe",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["patient", "doctor"]
+        },
+        "diabetesType": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "specialty": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "linkCode": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "linkCode", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document strictly readable and writable by the account owner",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "emergencyContact": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "WorkspacePreferences": {
+      "title": "WorkspacePreferences",
+      "description": "Compact clinical target preferences and current care state for a signed-in user",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetLow": { "type": "number" },
+        "targetHigh": { "type": "number" },
+        "carbRatio": { "type": "number" },
+        "correctionFactor": { "type": "number" },
+        "targetBgForCalc": { "type": "number" },
+        "activeInsulinIob": { "type": "number" },
+        "injectionSite": { "type": "string", "maxLength": 60 },
+        "waterCups": { "type": "number" },
+        "doctorDirective": { "type": "string", "maxLength": 500 },
+        "doctorDirectiveTime": { "type": "string", "maxLength": 60 },
+        "aiLanguage": { "type": "string", "enum": ["ar", "en", "fr"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetLow", "targetHigh", "aiLanguage", "updatedAt"]
+    },
+    "GlucoseReading": {
+      "title": "GlucoseReading",
+      "description": "Single blood glucose reading recorded by a patient",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "value": { "type": "number" },
+        "context": { "type": "string", "maxLength": 40 },
+        "timestamp": { "type": "string", "maxLength": 60 },
+        "source": { "type": "string", "enum": ["جهاز Bluetooth", "إدخال يدوي", "مزامنة آلية"] },
+        "symptoms": { "type": "array" },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "value", "context", "timestamp", "source", "symptoms", "createdAt"]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "Daily nutrition log entry associated with glucose impact",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": { "type": "string", "maxLength": 60 },
+        "time": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 300 },
+        "calories": { "type": "number" },
+        "carbs": { "type": "number" },
+        "protein": { "type": "number" },
+        "fat": { "type": "number" },
+        "patientNote": { "type": "string", "maxLength": 240 },
+        "alternativeTip": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "time", "description", "calories", "carbs", "protein", "fat", "createdAt"]
+    },
+    "MedicationEntry": {
+      "title": "MedicationEntry",
+      "description": "Scheduled or logged medication/insulin dose",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 140 },
+        "dosage": { "type": "string", "maxLength": 40 },
+        "time": { "type": "string", "maxLength": 40 },
+        "kind": { "type": "string", "enum": ["insulin-rapid", "insulin-basal", "oral"] },
+        "status": { "type": "string", "enum": ["taken", "upcoming", "scheduled"] },
+        "siteNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "subtitle", "dosage", "time", "kind", "status", "createdAt", "updatedAt"]
+    },
+    "ClinicLink": {
+      "title": "ClinicLink",
+      "description": "Explicit care link between a doctor and a patient account",
+      "type": "object",
+      "properties": {
+        "doctorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientName": { "type": "string", "maxLength": 80 },
+        "linkCode": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doctorId", "patientName", "linkCode", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-sensitive account profile keyed by Firebase Auth UID"
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document strictly accessible to owner only"
+    },
+    "/users/{userId}/state/current": {
+      "schema": { "$ref": "#/entities/WorkspacePreferences" },
+      "description": "User clinical settings and care state"
+    },
+    "/users/{userId}/readings/{readingId}": {
+      "schema": { "$ref": "#/entities/GlucoseReading" },
+      "description": "Patient blood glucose readings log"
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealEntry" },
+      "description": "Patient daily meals and glycemic tracking log"
+    },
+    "/users/{userId}/medications/{medId}": {
+      "schema": { "$ref": "#/entities/MedicationEntry" },
+      "description": "Patient insulin and oral medication schedule"
+    },
+    "/clinicLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/ClinicLink" },
+      "description": "Doctor-to-patient account links created by doctors"
+    }
+  }
+}
