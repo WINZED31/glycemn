@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   type User,
@@ -42,6 +46,19 @@ interface AuthContextValue {
     role: UserRole,
     meta?: { diabetesType?: string; specialty?: string },
   ) => Promise<void>;
+  signInWithEmail: (
+    email: string,
+    password: string,
+    role: UserRole,
+    meta?: { diabetesType?: string; specialty?: string },
+  ) => Promise<void>;
+  registerWithEmail: (
+    email: string,
+    password: string,
+    role: UserRole,
+    meta?: { diabetesType?: string; specialty?: string },
+  ) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
   createMissingProfile: (
     role: UserRole,
     meta?: { diabetesType?: string; specialty?: string },
@@ -260,6 +277,65 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         } finally {
           setSigningIn(false);
+        }
+      },
+
+      signInWithEmail: async (email, password, role, meta) => {
+        setAuthError(null);
+        setSigningIn(true);
+        pendingRegistrationRef.current = { role, diabetesType: meta?.diabetesType, specialty: meta?.specialty };
+        try {
+          const result = await signInWithEmailAndPassword(auth, email.trim(), password);
+          if (!result.user.emailVerified) {
+            await sendEmailVerification(result.user).catch(() => undefined);
+            setAuthError('بريدك غير مؤكد بعد. أرسلنا رابط تأكيد إلى بريدك؛ أكّده ثم سجّل الدخول مجدداً.');
+            await signOut(auth);
+            return;
+          }
+          const loaded = await loadOrCreateProfile(result.user, { role, diabetesType: meta?.diabetesType, specialty: meta?.specialty });
+          setProfile(loaded);
+        } catch (error) {
+          pendingRegistrationRef.current = null;
+          const code = (error as { code?: string })?.code || '';
+          if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+            setAuthError('البريد أو كلمة المرور غير صحيحة. إذا لم يكن لديك حساب، أنشئ حساباً جديداً.');
+          } else if (code === 'auth/too-many-requests') {
+            setAuthError('محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.');
+          } else if (code === 'auth/invalid-email') {
+            setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
+          } else if (code === 'auth/operation-not-allowed') {
+            setAuthError('الدخول بالبريد غير مفعّل في إعدادات Firebase بعد.');
+          } else {
+            setAuthError('تعذر تسجيل الدخول بالبريد حالياً. يرجى المحاولة مجدداً.');
+          }
+        } finally { setSigningIn(false); }
+      },
+      registerWithEmail: async (email, password, role, meta) => {
+        setAuthError(null);
+        setSigningIn(true);
+        pendingRegistrationRef.current = { role, diabetesType: meta?.diabetesType, specialty: meta?.specialty };
+        try {
+          const result = await createUserWithEmailAndPassword(auth, email.trim(), password);
+          await sendEmailVerification(result.user).catch(() => undefined);
+          setAuthError('أُنشئ حسابك. أرسلنا رابط تأكيد إلى بريدك؛ أكّده ثم سجّل الدخول لإكمال إعداد حسابك.');
+          await signOut(auth);
+        } catch (error) {
+          pendingRegistrationRef.current = null;
+          const code = (error as { code?: string })?.code || '';
+          if (code === 'auth/email-already-in-use') setAuthError('هذا البريد مسجل مسبقاً. سجّل الدخول بدل إنشاء حساب.');
+          else if (code === 'auth/weak-password') setAuthError('كلمة المرور ضعيفة. استعمل 6 أحرف على الأقل.');
+          else if (code === 'auth/invalid-email') setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
+          else if (code === 'auth/operation-not-allowed') setAuthError('الدخول بالبريد غير مفعّل في إعدادات Firebase بعد.');
+          else setAuthError('تعذر إنشاء الحساب حالياً. يرجى المحاولة مجدداً.');
+        } finally { setSigningIn(false); }
+      },
+      resetPassword: async (email) => {
+        setAuthError(null);
+        try {
+          await sendPasswordResetEmail(auth, email.trim());
+          setAuthError('إذا كان هذا البريد مسجلاً، ستصلك رسالة إعادة تعيين كلمة المرور.');
+        } catch {
+          setAuthError('تعذر إرسال رسالة إعادة التعيين. تحقق من البريد وحاول مجدداً.');
         }
       },
       createMissingProfile: async (role, meta) => {
